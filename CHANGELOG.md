@@ -2,6 +2,13 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.0.1] - 2026-12-01
+
+### Fixed
+
+- 修复开启 Tweakeroo 的「持续使用 / 持续攻击」（Hold Use / Hold Attack）后，打开 GUI 仍无法持续右键/左键的问题。
+- 移除了 `afkFixIncludeContinuousHoldTweaks` 开关：现在 `Hold Attack/Use` 与 Tweakeroo 开关联动，无需额外配置。
+
 ## [1.0.0] - 2026-12-01
 
 ### Added

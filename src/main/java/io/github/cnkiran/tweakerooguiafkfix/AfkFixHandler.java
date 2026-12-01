@@ -122,8 +122,7 @@ public final class AfkFixHandler
                 inv.patcherStartAttack();
             }
         }
-        else if (AfkFixConfigs.INCLUDE_CONTINUOUS_HOLD_TWEAKS.getBooleanValue()
-                && TweakerooCompat.isToggleEnabled("TWEAK_HOLD_ATTACK"))
+        else if (TweakerooCompat.isToggleEnabled("TWEAK_HOLD_ATTACK"))
         {
             if (attackHoldActive == false)
             {
@@ -184,8 +183,7 @@ public final class AfkFixHandler
                 inv.patcherStartUseItem();
             }
         }
-        else if (AfkFixConfigs.INCLUDE_CONTINUOUS_HOLD_TWEAKS.getBooleanValue()
-                && TweakerooCompat.isToggleEnabled("TWEAK_HOLD_USE"))
+        else if (TweakerooCompat.isToggleEnabled("TWEAK_HOLD_USE"))
         {
             useHoldActive = true;
             tryStartUse(mc, inv);

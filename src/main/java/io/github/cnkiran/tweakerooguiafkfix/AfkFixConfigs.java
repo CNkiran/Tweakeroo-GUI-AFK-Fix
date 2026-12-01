@@ -31,13 +31,9 @@ public final class AfkFixConfigs implements IConfigHandler
     public static final ConfigBoolean SKIP_TYPING_SCREENS =
             new ConfigBoolean("afkFixSkipTypingScreens", true);
 
-    public static final ConfigBoolean INCLUDE_CONTINUOUS_HOLD_TWEAKS =
-            new ConfigBoolean("afkFixIncludeContinuousHoldTweaks", false);
-
     private static final ImmutableList<IConfigBase> OPTIONS = ImmutableList.of(
             ENABLED,
-            SKIP_TYPING_SCREENS,
-            INCLUDE_CONTINUOUS_HOLD_TWEAKS
+            SKIP_TYPING_SCREENS
     );
 
     private AfkFixConfigs()

@@ -18,7 +18,7 @@
 
 - 1.打开 Esc / 背包 / 箱子等任意界面时，Tweakeroo 的自动左键、右键继续工作
 - 2.支持 `Periodic Attack` / `Periodic Use` / `Periodic Hold Attack` / `Periodic Hold Use`
-- 3.可选支持连续按住 `Hold Attack` / `Hold Use`（默认关闭）
+- 3.支持连续按住 `Hold Attack` / `Hold Use`（持续攻击 / 持续使用），与 Tweakeroo 开关联动
 - 4.总开关接入 Tweakeroo 配置界面（Disables 标签页）
 - 5.焦点在聊天/文本框时自动暂停，避免边打字边乱点（可配置）
 
@@ -49,7 +49,7 @@
 ## 安装 / Installation
 
 1. 安装 Fabric Loader 与对应版本的 Tweakeroo + MaLiLib；
-2. 把 `Tweakeroo-GUI-AFK-Fix-1.0.0.jar` 放进 `.minecraft/mods/`；
+2. 把 `Tweakeroo-GUI-AFK-Fix-1.0.1.jar` 放进 `.minecraft/mods/`；
 3. 启动游戏，在 Tweakeroo 里打开你要的 Periodic Attack / Use 开关。打开 Esc / 背包等界面后会自动继续点击。
 
 ## 在 Tweakeroo 界面里开关本功能
@@ -69,16 +69,16 @@
 {
   "AfkFix": {
     "afkFixEnabled": true,
-    "afkFixSkipTypingScreens": true,
-    "afkFixIncludeContinuousHoldTweaks": false
+    "afkFixSkipTypingScreens": true
   }
 }
 ```
 
 - `afkFixEnabled`：本补丁总开关（同界面里的开关）。
 - `afkFixSkipTypingScreens`：焦点在文本框（聊天、告示牌、书、搜索框等）时暂停点击，避免边打字边乱点。
-- `afkFixIncludeContinuousHoldTweaks`：是否同时把 Tweakeroo 的「Hold Attack / Hold Use」连续按住也搬到
-  界面里（每 tick 都会点，默认关闭）。
+
+> `Hold Attack / Hold Use`（持续攻击 / 持续使用）不需要额外配置：只要在 Tweakeroo 里开着对应开关，
+> 打开界面后本补丁就会继续模拟按住效果。
 
 ## 说明与限制 / Notes
 
@@ -97,7 +97,7 @@
 ./gradlew build
 ```
 
-产物位于 `build/libs/Tweakeroo-GUI-AFK-Fix-1.0.0.jar`。
+产物位于 `build/libs/Tweakeroo-GUI-AFK-Fix-1.0.1.jar`。
 
 > CI 会自动从 Mojang 官方版本清单下载 26.2 客户端 jar 再构建，见
 > [`.github/workflows/build.yml`](.github/workflows/build.yml)。
