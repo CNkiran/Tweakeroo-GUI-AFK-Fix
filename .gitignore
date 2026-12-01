@@ -1,0 +1,19 @@
+# Gradle build output
+.gradle/
+build/
+bin/
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Local Minecraft dependency (Mojang jar, do not redistribute)
+libs/minecraft-client.jar
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
