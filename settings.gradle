@@ -9,4 +9,4 @@ pluginManagement {
 	}
 }
 
-rootProject.name = 'tweakeroo-gui-autoclick'
+rootProject.name = 'Tweakeroo-GUI-AFK-Fix'

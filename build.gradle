@@ -6,7 +6,7 @@ group = 'io.github.tweakeroopatch'
 version = '1.0.0'
 
 base {
-	archivesName = 'tweakeroo-gui-autoclick'
+	archivesName = 'Tweakeroo-GUI-AFK-Fix'
 }
 
 // Minecraft 26.x ships unobfuscated (Mojang names), so no remapping / mappings are needed.

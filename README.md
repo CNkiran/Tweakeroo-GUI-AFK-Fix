@@ -2,6 +2,7 @@
 
 [![icon](src/main/resources/assets/tweakeroo_gui_autoclick/icon.png)](src/main/resources/assets/tweakeroo_gui_autoclick/icon.png)
 
+- **项目名 / Project**：Tweakeroo-GUI-AFK-Fix
 - **名称 / Name**：Tweakeroo 后台挂机修复 (Tweakeroo GUI AFK Fix)
 - **作者 / Author**：CNkiran
 - **版本 / Version**：1.0.0
@@ -37,7 +38,7 @@
 ## 安装
 
 1. 确认已安装 Fabric Loader、[Tweakeroo（26.2，0.29.x）](https://github.com/sakura-ryoko/tweakeroo) 和 MaLiLib；
-2. 把 `tweakeroo-gui-autoclick-1.0.0.jar` 放进 `.minecraft/mods/`；
+2. 把 `Tweakeroo-GUI-AFK-Fix-1.0.0.jar` 放进 `.minecraft/mods/`；
 3. 启动游戏，在 Tweakeroo 里打开你要的 Periodic Attack / Use 开关。打开 Esc / 背包等界面后会自动继续点击。
 
 ## 在 Tweakeroo 界面里开关本功能
@@ -84,7 +85,7 @@
 gradle build
 ```
 
-产物位于 `build/libs/tweakeroo-gui-autoclick-1.0.0.jar`。
+产物位于 `build/libs/Tweakeroo-GUI-AFK-Fix-1.0.0.jar`。
 
 ## 版本管理
 
