@@ -7,28 +7,20 @@
 
 [![icon](src/main/resources/assets/tweakeroo-gui-afk-fix/icon.png)](src/main/resources/assets/tweakeroo-gui-afk-fix/icon.png)
 
-- **项目名 / Project**：Tweakeroo-GUI-AFK-Fix
 - **名称 / Name**：Tweakeroo 后台挂机修复 (Tweakeroo GUI AFK Fix)
 - **作者 / Author**：CNkiran
-- **版本 / Version**：1.0.0
-- **mod id**：`tweakeroo-gui-afk-fix`
 - **适用 / Target**：Minecraft 26.2 + Fabric Loader + Tweakeroo 0.29.x + MaLiLib
 
 让 Tweakeroo 的 **Periodic Attack / Periodic Use（自动左键 / 右键）** 在按下 Esc、打开任何 GUI
 （背包、箱子等；聊天除外）时也继续自动点击，实现开着界面后台挂机。
 
-**总开关已接入 Tweakeroo 的配置界面**，可以在游戏里直接勾选启用/停用。
-
-> README 中的仓库地址默认按 `CNkiran/Tweakeroo-GUI-AFK-Fix` 编写；如果你的 GitHub 用户名不同，
-> 请把徽章与链接里的 `CNkiran` 替换成你的用户名。
-
 ## 功能 / Features
 
-- ✅ 打开 Esc / 背包 / 箱子等任意界面时，Tweakeroo 的自动左键、右键继续工作
-- ✅ 支持 `Periodic Attack` / `Periodic Use` / `Periodic Hold Attack` / `Periodic Hold Use`
-- ✅ 可选支持连续按住 `Hold Attack` / `Hold Use`（默认关闭）
-- ✅ 总开关接入 Tweakeroo 配置界面（Disables 标签页），游戏内可开关
-- ✅ 焦点在聊天/文本框时自动暂停，避免边打字边乱点（可配置）
+- 1.打开 Esc / 背包 / 箱子等任意界面时，Tweakeroo 的自动左键、右键继续工作
+- 2.支持 `Periodic Attack` / `Periodic Use` / `Periodic Hold Attack` / `Periodic Hold Use`
+- 3.可选支持连续按住 `Hold Attack` / `Hold Use`（默认关闭）
+- 4.总开关接入 Tweakeroo 配置界面（Disables 标签页）
+- 5.焦点在聊天/文本框时自动暂停，避免边打字边乱点（可配置）
 
 ## 原理
 
@@ -110,9 +102,7 @@
 > CI 会自动从 Mojang 官方版本清单下载 26.2 客户端 jar 再构建，见
 > [`.github/workflows/build.yml`](.github/workflows/build.yml)。
 
-## 发布到 GitHub
 
-见 [PUBLISHING.md](PUBLISHING.md)（创建仓库、推送 `main`、打 `v1.0.0` 标签自动发布 Release）。
 
 ## 致谢 / Credits
 
