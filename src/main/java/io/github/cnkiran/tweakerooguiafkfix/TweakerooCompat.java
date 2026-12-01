@@ -1,4 +1,4 @@
-package io.github.tweakeroopatch.autoclick;
+package io.github.cnkiran.tweakerooguiafkfix;
 
 /**
  * Reflection-based access to Tweakeroo's config objects.
@@ -24,8 +24,8 @@ final class TweakerooCompat
         }
         catch (Throwable t)
         {
-            TweakerooGuiAutoClick.LOGGER.error("[{}] Tweakeroo classes were not found; the patch cannot run.",
-                    TweakerooGuiAutoClick.MOD_ID, t);
+            TweakerooAfkFix.LOGGER.error("[{}] Tweakeroo classes were not found; the patch cannot run.",
+                    TweakerooAfkFix.MOD_ID, t);
         }
 
         FEATURE_TOGGLE = ft;

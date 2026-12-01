@@ -1,4 +1,4 @@
-package io.github.tweakeroopatch.autoclick;
+package io.github.cnkiran.tweakerooguiafkfix;
 
 import com.google.common.collect.ImmutableList;
 import com.google.gson.JsonElement;
@@ -17,22 +17,22 @@ import java.nio.file.Path;
 /**
  * malilib-backed config so the toggles are editable in the same config GUI that Tweakeroo uses.
  */
-public final class GuiAutoClickConfigs implements IConfigHandler
+public final class AfkFixConfigs implements IConfigHandler
 {
-    public static final GuiAutoClickConfigs INSTANCE = new GuiAutoClickConfigs();
+    public static final AfkFixConfigs INSTANCE = new AfkFixConfigs();
 
-    private static final String CONFIG_FILE = "tweakeroo_gui_autoclick.json";
-    private static final String CATEGORY = "GuiAutoClick";
+    private static final String CONFIG_FILE = TweakerooAfkFix.MOD_ID + ".json";
+    private static final String CATEGORY = "AfkFix";
 
     // Master switch (also injected into Tweakeroo's config GUI).
     public static final ConfigBooleanHotkeyed ENABLED =
-            new ConfigBooleanHotkeyed("guiAutoClickEnabled", true, "");
+            new ConfigBooleanHotkeyed("afkFixEnabled", true, "");
 
     public static final ConfigBoolean SKIP_TYPING_SCREENS =
-            new ConfigBoolean("guiAutoClickSkipTypingScreens", true);
+            new ConfigBoolean("afkFixSkipTypingScreens", true);
 
     public static final ConfigBoolean INCLUDE_CONTINUOUS_HOLD_TWEAKS =
-            new ConfigBoolean("guiAutoClickIncludeContinuousHoldTweaks", false);
+            new ConfigBoolean("afkFixIncludeContinuousHoldTweaks", false);
 
     private static final ImmutableList<IConfigBase> OPTIONS = ImmutableList.of(
             ENABLED,
@@ -40,7 +40,7 @@ public final class GuiAutoClickConfigs implements IConfigHandler
             INCLUDE_CONTINUOUS_HOLD_TWEAKS
     );
 
-    private GuiAutoClickConfigs()
+    private AfkFixConfigs()
     {
     }
 
@@ -80,7 +80,7 @@ public final class GuiAutoClickConfigs implements IConfigHandler
         }
         catch (Exception e)
         {
-            TweakerooGuiAutoClick.LOGGER.warn("[{}] Failed to save config.", TweakerooGuiAutoClick.MOD_ID, e);
+            TweakerooAfkFix.LOGGER.warn("[{}] Failed to save config.", TweakerooAfkFix.MOD_ID, e);
         }
     }
 

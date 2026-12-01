@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 1,
-	"id": "tweakeroo_gui_autoclick",
+	"id": "tweakeroo-gui-afk-fix",
 	"version": "1.0.0",
 	"name": "Tweakeroo 后台挂机修复 (Tweakeroo GUI AFK Fix)",
 	"description": "让 Tweakeroo 的自动左键/右键（Periodic Attack / Use）在打开 Esc 或任意 GUI 时继续工作。\nMakes Tweakeroo's Periodic Attack / Periodic Use keep working while a screen (ESC menu, inventory, container GUI, ...) is open.",
@@ -8,15 +8,15 @@
 		"CNkiran"
 	],
 	"license": "LGPL-3.0-only",
-	"icon": "assets/tweakeroo_gui_autoclick/icon.png",
+	"icon": "assets/tweakeroo-gui-afk-fix/icon.png",
 	"environment": "client",
 	"entrypoints": {
 		"client": [
-			"io.github.tweakeroopatch.autoclick.TweakerooGuiAutoClick"
+			"io.github.cnkiran.tweakerooguiafkfix.TweakerooAfkFix"
 		]
 	},
 	"mixins": [
-		"tweakeroo_gui_autoclick.mixins.json"
+		"tweakeroo-gui-afk-fix.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.19.0",

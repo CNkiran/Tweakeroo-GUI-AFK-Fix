@@ -2,7 +2,7 @@ plugins {
 	id 'java'
 }
 
-group = 'io.github.tweakeroopatch'
+group = 'io.github.cnkiran.tweakerooguiafkfix'
 version = '1.0.0'
 
 base {

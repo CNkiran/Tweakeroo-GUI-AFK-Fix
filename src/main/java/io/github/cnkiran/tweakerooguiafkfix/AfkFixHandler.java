@@ -1,12 +1,12 @@
-package io.github.tweakeroopatch.autoclick;
+package io.github.cnkiran.tweakerooguiafkfix;
 
-import io.github.tweakeroopatch.autoclick.mixin.MinecraftCooldownAccess;
-import io.github.tweakeroopatch.autoclick.mixin.MinecraftInvoker;
+import io.github.cnkiran.tweakerooguiafkfix.mixin.MinecraftCooldownAccess;
+import io.github.cnkiran.tweakerooguiafkfix.mixin.MinecraftInvoker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 
-public final class GuiAutoClickHandler
+public final class AfkFixHandler
 {
     private static int attackCounter;
     private static int useCounter;
@@ -21,7 +21,7 @@ public final class GuiAutoClickHandler
     // Once a fatal error occurs, stop trying.
     private static boolean failed;
 
-    private GuiAutoClickHandler()
+    private AfkFixHandler()
     {
     }
 
@@ -39,8 +39,8 @@ public final class GuiAutoClickHandler
         catch (Throwable t)
         {
             failed = true;
-            TweakerooGuiAutoClick.LOGGER.error("[{}] Disabling itself after an unexpected error.",
-                    TweakerooGuiAutoClick.MOD_ID, t);
+            TweakerooAfkFix.LOGGER.error("[{}] Disabling itself after an unexpected error.",
+                    TweakerooAfkFix.MOD_ID, t);
         }
     }
 
@@ -49,8 +49,8 @@ public final class GuiAutoClickHandler
         MinecraftInvoker inv = (MinecraftInvoker) mc;
         MinecraftCooldownAccess acc = (MinecraftCooldownAccess) mc;
 
-        boolean enabled = GuiAutoClickConfigs.ENABLED.getBooleanValue();
-        boolean skipTyping = GuiAutoClickConfigs.SKIP_TYPING_SCREENS.getBooleanValue();
+        boolean enabled = AfkFixConfigs.ENABLED.getBooleanValue();
+        boolean skipTyping = AfkFixConfigs.SKIP_TYPING_SCREENS.getBooleanValue();
 
         boolean canRun = enabled
                 && mc.player != null
@@ -122,7 +122,7 @@ public final class GuiAutoClickHandler
                 inv.patcherStartAttack();
             }
         }
-        else if (GuiAutoClickConfigs.INCLUDE_CONTINUOUS_HOLD_TWEAKS.getBooleanValue()
+        else if (AfkFixConfigs.INCLUDE_CONTINUOUS_HOLD_TWEAKS.getBooleanValue()
                 && TweakerooCompat.isToggleEnabled("TWEAK_HOLD_ATTACK"))
         {
             if (attackHoldActive == false)
@@ -184,7 +184,7 @@ public final class GuiAutoClickHandler
                 inv.patcherStartUseItem();
             }
         }
-        else if (GuiAutoClickConfigs.INCLUDE_CONTINUOUS_HOLD_TWEAKS.getBooleanValue()
+        else if (AfkFixConfigs.INCLUDE_CONTINUOUS_HOLD_TWEAKS.getBooleanValue()
                 && TweakerooCompat.isToggleEnabled("TWEAK_HOLD_USE"))
         {
             useHoldActive = true;

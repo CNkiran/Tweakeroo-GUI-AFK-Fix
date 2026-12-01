@@ -1,4 +1,4 @@
-package io.github.tweakeroopatch.autoclick.mixin;
+package io.github.cnkiran.tweakerooguiafkfix.mixin;
 
 import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Mixin;

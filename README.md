@@ -1,6 +1,6 @@
 # Tweakeroo 后台挂机修复 / Tweakeroo GUI AFK Fix
 
-[![icon](src/main/resources/assets/tweakeroo_gui_autoclick/icon.png)](src/main/resources/assets/tweakeroo_gui_autoclick/icon.png)
+[![icon](src/main/resources/assets/tweakeroo-gui-afk-fix/icon.png)](src/main/resources/assets/tweakeroo-gui-afk-fix/icon.png)
 
 - **项目名 / Project**：Tweakeroo-GUI-AFK-Fix
 - **名称 / Name**：Tweakeroo 后台挂机修复 (Tweakeroo GUI AFK Fix)
@@ -44,7 +44,7 @@
 ## 在 Tweakeroo 界面里开关本功能
 
 - 打开 Tweakeroo 配置界面（默认 `X + C`，或用 Mod Menu 进入 Tweakeroo），切到 **Disables（禁用）** 标签页；
-- 列表底部会多出 **Gui Auto Click Enabled**（本补丁总开关），直接点击即可启用/停用，改完照常关闭界面即保存。
+- 列表底部会多出 **Afk Fix Enabled**（本补丁总开关），直接点击即可启用/停用，改完照常关闭界面即保存。
 - 它同时也会出现在 **All（全部）** 标签页里。
 
 > 说明：Tweakeroo 只给第三方「附加模组」开放了 `GuiConfigs#YEET_LIST`（即 Disables 列表）这一处可追加点，
@@ -52,21 +52,21 @@
 
 ## 配置文件
 
-配置保存在 `config/tweakeroo_gui_autoclick.json`（由 MaLiLib 的配置系统读写，与 Tweakeroo 配置一起保存）：
+配置保存在 `config/tweakeroo-gui-afk-fix.json`（由 MaLiLib 的配置系统读写，与 Tweakeroo 配置一起保存）：
 
 ```json
 {
-  "GuiAutoClick": {
-    "guiAutoClickEnabled": true,
-    "guiAutoClickSkipTypingScreens": true,
-    "guiAutoClickIncludeContinuousHoldTweaks": false
+  "AfkFix": {
+    "afkFixEnabled": true,
+    "afkFixSkipTypingScreens": true,
+    "afkFixIncludeContinuousHoldTweaks": false
   }
 }
 ```
 
-- `guiAutoClickEnabled`：本补丁总开关（同界面里的开关）。
-- `guiAutoClickSkipTypingScreens`：焦点在文本框（聊天、告示牌、书、搜索框等）时暂停点击，避免边打字边乱点。
-- `guiAutoClickIncludeContinuousHoldTweaks`：是否同时把 Tweakeroo 的「Hold Attack / Hold Use」连续按住也搬到
+- `afkFixEnabled`：本补丁总开关（同界面里的开关）。
+- `afkFixSkipTypingScreens`：焦点在文本框（聊天、告示牌、书、搜索框等）时暂停点击，避免边打字边乱点。
+- `afkFixIncludeContinuousHoldTweaks`：是否同时把 Tweakeroo 的「Hold Attack / Hold Use」连续按住也搬到
   界面里（每 tick 都会点，默认关闭）。
 
 ## 说明与限制
@@ -74,7 +74,7 @@
 - **多人服务器**：Esc / 打开界面不会暂停服务器，补丁正常挂机。
 - **单人存档**：Esc 暂停会冻结整合服务器（原版行为），此时客户端 tick 也会停止，任何模组都无法点击，
   与本补丁无关。
-- 聊天界面默认跳过（`guiAutoClickSkipTypingScreens`），避免打字时触发攻击/使用。
+- 聊天界面默认跳过（`afkFixSkipTypingScreens`），避免打字时触发攻击/使用。
 
 ## 从源码构建
 

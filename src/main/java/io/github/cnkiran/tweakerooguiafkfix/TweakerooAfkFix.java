@@ -1,4 +1,4 @@
-package io.github.tweakeroopatch.autoclick;
+package io.github.cnkiran.tweakerooguiafkfix;
 
 import com.google.common.collect.ImmutableList;
 import fi.dy.masa.malilib.config.ConfigManager;
@@ -7,16 +7,16 @@ import net.fabricmc.api.ClientModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public final class TweakerooGuiAutoClick implements ClientModInitializer
+public final class TweakerooAfkFix implements ClientModInitializer
 {
-    public static final String MOD_ID = "tweakeroo_gui_autoclick";
+    public static final String MOD_ID = "tweakeroo-gui-afk-fix";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     @Override
     public void onInitializeClient()
     {
-        ConfigManager.getInstance().registerConfigHandler(MOD_ID, GuiAutoClickConfigs.INSTANCE);
-        GuiAutoClickConfigs.INSTANCE.load();
+        ConfigManager.getInstance().registerConfigHandler(MOD_ID, AfkFixConfigs.INSTANCE);
+        AfkFixConfigs.INSTANCE.load();
 
         injectIntoConfigGui();
 
@@ -41,7 +41,7 @@ public final class TweakerooGuiAutoClick implements ClientModInitializer
 
             ImmutableList<IHotkeyTogglable> updated = ImmutableList.<IHotkeyTogglable>builder()
                     .addAll(current)
-                    .add(GuiAutoClickConfigs.ENABLED)
+                    .add(AfkFixConfigs.ENABLED)
                     .build();
 
             guiConfigsClass.getField("YEET_LIST").set(null, updated);
