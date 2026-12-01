@@ -2,6 +2,17 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.1.0] - 2026-12-01
+
+### Added
+
+- 在配置 GUI 中新增本模组的**独立页面**（通过右上角的配置切换下拉框进入），所有选项都能在游戏内操作。
+- 新增独立开关：`afkFixPeriodicAttack`、`afkFixPeriodicUse`、`afkFixHoldAttack`、`afkFixHoldUse`，可分别控制界面中的「周期性攻击/使用」与「持续攻击/使用」。
+
+### Changed
+
+- 不再向 Tweakeroo 的 Disables 标签页注入开关，改为使用本模组的独立页面。
+
 ## [1.0.1] - 2026-12-01
 
 ### Fixed

@@ -90,7 +90,10 @@ public final class AfkFixHandler
 
     private static void tickAttack(Minecraft mc, MinecraftInvoker inv)
     {
-        if (TweakerooCompat.isToggleEnabled("TWEAK_PERIODIC_HOLD_ATTACK"))
+        boolean periodic = AfkFixConfigs.PERIODIC_ATTACK.getBooleanValue();
+        boolean hold = AfkFixConfigs.HOLD_ATTACK.getBooleanValue();
+
+        if (periodic && TweakerooCompat.isToggleEnabled("TWEAK_PERIODIC_HOLD_ATTACK"))
         {
             int interval = TweakerooCompat.getInt("PERIODIC_HOLD_ATTACK_INTERVAL", 20);
             int duration = TweakerooCompat.getInt("PERIODIC_HOLD_ATTACK_DURATION", 20);
@@ -112,7 +115,7 @@ public final class AfkFixHandler
                 inv.patcherStartAttack();
             }
         }
-        else if (TweakerooCompat.isToggleEnabled("TWEAK_PERIODIC_ATTACK"))
+        else if (periodic && TweakerooCompat.isToggleEnabled("TWEAK_PERIODIC_ATTACK"))
         {
             int interval = TweakerooCompat.getInt("PERIODIC_ATTACK_INTERVAL", 20);
 
@@ -122,7 +125,7 @@ public final class AfkFixHandler
                 inv.patcherStartAttack();
             }
         }
-        else if (TweakerooCompat.isToggleEnabled("TWEAK_HOLD_ATTACK"))
+        else if (hold && TweakerooCompat.isToggleEnabled("TWEAK_HOLD_ATTACK"))
         {
             if (attackHoldActive == false)
             {
@@ -151,7 +154,10 @@ public final class AfkFixHandler
 
     private static void tickUse(Minecraft mc, MinecraftInvoker inv)
     {
-        if (TweakerooCompat.isToggleEnabled("TWEAK_PERIODIC_HOLD_USE"))
+        boolean periodic = AfkFixConfigs.PERIODIC_USE.getBooleanValue();
+        boolean hold = AfkFixConfigs.HOLD_USE.getBooleanValue();
+
+        if (periodic && TweakerooCompat.isToggleEnabled("TWEAK_PERIODIC_HOLD_USE"))
         {
             int interval = TweakerooCompat.getInt("PERIODIC_HOLD_USE_INTERVAL", 20);
             int duration = TweakerooCompat.getInt("PERIODIC_HOLD_USE_DURATION", 20);
@@ -173,7 +179,7 @@ public final class AfkFixHandler
                 tryStartUse(mc, inv);
             }
         }
-        else if (TweakerooCompat.isToggleEnabled("TWEAK_PERIODIC_USE"))
+        else if (periodic && TweakerooCompat.isToggleEnabled("TWEAK_PERIODIC_USE"))
         {
             int interval = TweakerooCompat.getInt("PERIODIC_USE_INTERVAL", 20);
 
@@ -183,7 +189,7 @@ public final class AfkFixHandler
                 inv.patcherStartUseItem();
             }
         }
-        else if (TweakerooCompat.isToggleEnabled("TWEAK_HOLD_USE"))
+        else if (hold && TweakerooCompat.isToggleEnabled("TWEAK_HOLD_USE"))
         {
             useHoldActive = true;
             tryStartUse(mc, inv);

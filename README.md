@@ -19,7 +19,7 @@
 - 1.打开 Esc / 背包 / 箱子等任意界面时，Tweakeroo 的自动左键、右键继续工作
 - 2.支持 `Periodic Attack` / `Periodic Use` / `Periodic Hold Attack` / `Periodic Hold Use`
 - 3.支持连续按住 `Hold Attack` / `Hold Use`（持续攻击 / 持续使用），与 Tweakeroo 开关联动
-- 4.总开关接入 Tweakeroo 配置界面（Disables 标签页）
+- 4.在配置 GUI 中有独立页面，可分别开关「周期性攻击/使用」和「持续攻击/使用」
 - 5.焦点在聊天/文本框时自动暂停，避免边打字边乱点（可配置）
 
 ## 原理
@@ -49,17 +49,23 @@
 ## 安装 / Installation
 
 1. 安装 Fabric Loader 与对应版本的 Tweakeroo + MaLiLib；
-2. 把 `Tweakeroo-GUI-AFK-Fix-1.0.1.jar` 放进 `.minecraft/mods/`；
+2. 把 `Tweakeroo-GUI-AFK-Fix-1.1.0.jar` 放进 `.minecraft/mods/`；
 3. 启动游戏，在 Tweakeroo 里打开你要的 Periodic Attack / Use 开关。打开 Esc / 背包等界面后会自动继续点击。
 
 ## 在 Tweakeroo 界面里开关本功能
 
-- 打开 Tweakeroo 配置界面（默认 `X + C`，或用 Mod Menu 进入 Tweakeroo），切到 **Disables（禁用）** 标签页；
-- 列表底部会多出 **Afk Fix Enabled**（本补丁总开关），直接点击即可启用/停用，改完照常关闭界面即保存。
-- 它同时也会出现在 **All（全部）** 标签页里。
+本模组在配置 GUI 中有**独立页面**，所有选项都能在游戏内操作：
 
-> 说明：Tweakeroo 只给第三方「附加模组」开放了 `GuiConfigs#YEET_LIST`（即 Disables 列表）这一处可追加点，
-> 因此本开关被放在 Disables 标签页下；这是 masa 系附加模组的官方接入方式。
+1. 打开 Tweakeroo 配置界面（默认 `X + C`，或 Mod Menu 进入 Tweakeroo）；
+2. 在右上角的**配置切换下拉框**中选择 **Tweakeroo 后台挂机修复 / AFK Fix**；
+3. 页面里可以分别开关：
+   - 总开关
+   - 周期性攻击 / 周期性使用
+   - 持续攻击 / 持续使用
+   - 打字时暂停
+4. 关闭界面即自动保存。
+
+> 下拉框由 MaLiLib 的 `enableConfigSwitcher` 选项控制（默认开启）。如果看不到下拉框，请到 MaLiLib 的配置里确认该选项。
 
 ## 配置 / Configuration
 
@@ -69,16 +75,19 @@
 {
   "AfkFix": {
     "afkFixEnabled": true,
+    "afkFixPeriodicAttack": true,
+    "afkFixPeriodicUse": true,
+    "afkFixHoldAttack": true,
+    "afkFixHoldUse": true,
     "afkFixSkipTypingScreens": true
   }
 }
 ```
 
-- `afkFixEnabled`：本补丁总开关（同界面里的开关）。
+- `afkFixEnabled`：总开关。
+- `afkFixPeriodicAttack` / `afkFixPeriodicUse`：在界面中继续 Tweakeroo 的周期性攻击 / 使用（含周期性按住）。
+- `afkFixHoldAttack` / `afkFixHoldUse`：在界面中继续 Tweakeroo 的持续攻击 / 持续使用。
 - `afkFixSkipTypingScreens`：焦点在文本框（聊天、告示牌、书、搜索框等）时暂停点击，避免边打字边乱点。
-
-> `Hold Attack / Hold Use`（持续攻击 / 持续使用）不需要额外配置：只要在 Tweakeroo 里开着对应开关，
-> 打开界面后本补丁就会继续模拟按住效果。
 
 ## 说明与限制 / Notes
 
@@ -97,7 +106,7 @@
 ./gradlew build
 ```
 
-产物位于 `build/libs/Tweakeroo-GUI-AFK-Fix-1.0.1.jar`。
+产物位于 `build/libs/Tweakeroo-GUI-AFK-Fix-1.1.0.jar`。
 
 > CI 会自动从 Mojang 官方版本清单下载 26.2 客户端 jar 再构建，见
 > [`.github/workflows/build.yml`](.github/workflows/build.yml)。
