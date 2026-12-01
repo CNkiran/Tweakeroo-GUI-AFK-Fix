@@ -7,7 +7,7 @@ package io.github.cnkiran.tweakerooguiafkfix;
  * doesn't need their (annotation-heavy) dev jars on the classpath and remains resilient to the
  * exact published artifact versions.</p>
  */
-final class TweakerooCompat
+public final class TweakerooCompat
 {
     private static final Class<?> FEATURE_TOGGLE;
     private static final Class<?> GENERIC_CONFIGS;
@@ -72,6 +72,68 @@ final class TweakerooCompat
         catch (Throwable t)
         {
             return fallback;
+        }
+    }
+
+    // ---------------------------------------------------------------------
+    // Tweakeroo's config GUI tab field (used by the dedicated tab button).
+    // ---------------------------------------------------------------------
+
+    private static java.lang.reflect.Field configTabField;
+
+    private static java.lang.reflect.Field configTabField()
+    {
+        if (configTabField == null)
+        {
+            try
+            {
+                Class<?> guiConfigs = Class.forName("fi.dy.masa.tweakeroo.gui.GuiConfigs");
+                configTabField = guiConfigs.getDeclaredField("tab");
+                configTabField.setAccessible(true);
+            }
+            catch (Throwable t)
+            {
+                return null;
+            }
+        }
+
+        return configTabField;
+    }
+
+    /**
+     * @return Tweakeroo's current config GUI tab, or {@code null} when the mod's own tab is active.
+     *         A non-null sentinel is returned when the field could not be resolved.
+     */
+    public static Object getTweakerooConfigTab()
+    {
+        try
+        {
+            java.lang.reflect.Field field = configTabField();
+            return field != null ? field.get(null) : Boolean.FALSE;
+        }
+        catch (Throwable t)
+        {
+            return Boolean.FALSE;
+        }
+    }
+
+    /**
+     * Marks "none of Tweakeroo's own tabs is selected", which is used as the marker for
+     * the mod's own tab being active.
+     */
+    public static void setTweakerooConfigTabNull()
+    {
+        try
+        {
+            java.lang.reflect.Field field = configTabField();
+
+            if (field != null)
+            {
+                field.set(null, null);
+            }
+        }
+        catch (Throwable ignored)
+        {
         }
     }
 }

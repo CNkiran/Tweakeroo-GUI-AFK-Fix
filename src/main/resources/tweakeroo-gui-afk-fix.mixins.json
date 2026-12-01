@@ -6,7 +6,10 @@
 	"client": [
 		"MinecraftMixin",
 		"MinecraftInvoker",
-		"MinecraftCooldownAccess"
+		"MinecraftCooldownAccess",
+		"GuiConfigsMixin",
+		"GuiBaseAccessor",
+		"GuiListBaseInvoker"
 	],
 	"injectors": {
 		"defaultRequire": 1

@@ -6,7 +6,8 @@
 
 ### Added
 
-- 在配置 GUI 中新增本模组的**独立页面**（通过右上角的配置切换下拉框进入），所有选项都能在游戏内操作。
+- 在 Tweakeroo 配置界面新增独立标签页「后台挂机修复」（与「全部 / 通用 / 修复项 / 列表 / 功能开关 …」同一行），所有选项都能在游戏内直接操作。
+- 同一页面也注册到 MaLiLib 的配置切换下拉框（`enableConfigSwitcher`），可从下拉框进入。
 - 新增独立开关：`afkFixPeriodicAttack`、`afkFixPeriodicUse`、`afkFixHoldAttack`、`afkFixHoldUse`，可分别控制界面中的「周期性攻击/使用」与「持续攻击/使用」。
 
 ### Changed

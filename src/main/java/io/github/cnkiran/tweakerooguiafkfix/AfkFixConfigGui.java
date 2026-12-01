@@ -10,6 +10,9 @@ import java.util.List;
  * The mod's own page in the config GUI. It is registered with
  * {@code Registry.CONFIG_SCREEN}, so it shows up in the config switcher dropdown of
  * Tweakeroo's (and other masa mods') config screen.
+ *
+ * <p>Its {@link #buildConfigList()} is also used by the dedicated tab button that is
+ * added to Tweakeroo's own config screen.</p>
  */
 public class AfkFixConfigGui extends GuiConfigsBase
 {
@@ -19,8 +22,7 @@ public class AfkFixConfigGui extends GuiConfigsBase
                 "Tweakeroo 后台挂机修复 / Tweakeroo GUI AFK Fix");
     }
 
-    @Override
-    public List<ConfigOptionWrapper> getConfigs()
+    public static List<ConfigOptionWrapper> buildConfigList()
     {
         List<ConfigOptionWrapper> list = new ArrayList<>();
 
@@ -39,5 +41,11 @@ public class AfkFixConfigGui extends GuiConfigsBase
         list.add(new ConfigOptionWrapper(AfkFixConfigs.SKIP_TYPING_SCREENS));
 
         return list;
+    }
+
+    @Override
+    public List<ConfigOptionWrapper> getConfigs()
+    {
+        return buildConfigList();
     }
 }
