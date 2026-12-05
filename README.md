@@ -2,14 +2,14 @@
 
 [![Build](https://github.com/CNkiran/Tweakeroo-GUI-AFK-Fix/actions/workflows/build.yml/badge.svg)](https://github.com/CNkiran/Tweakeroo-GUI-AFK-Fix/actions/workflows/build.yml)
 [![License](https://img.shields.io/badge/license-LGPL--3.0--only-blue.svg)](LICENSE)
-[![Minecraft](https://img.shields.io/badge/Minecraft-26.2-brightgreen.svg)](https://www.minecraft.net/)
+[![Minecraft](https://img.shields.io/badge/Minecraft-26.3-brightgreen.svg)](https://www.minecraft.net/)
 [![Fabric](https://img.shields.io/badge/mod%20loader-Fabric-dbd0b4.svg)](https://fabricmc.net/)
 
 [![icon](src/main/resources/assets/tweakeroo-gui-afk-fix/icon.png)](src/main/resources/assets/tweakeroo-gui-afk-fix/icon.png)
 
 - **名称 / Name**：Tweakeroo 后台挂机修复 (Tweakeroo GUI AFK Fix)
 - **作者 / Author**：CNkiran
-- **适用 / Target**：Minecraft 26.2 + Fabric Loader + Tweakeroo 0.29.x + MaLiLib
+- **适用 / Target**：Minecraft 26.3 + Fabric Loader + Tweakeroo 0.30.x + MaLiLib
 
 让 Tweakeroo 的 **Periodic Attack / Periodic Use（自动左键 / 右键）** 在按下 Esc、打开任何 GUI
 （背包、箱子等；聊天除外）时也继续自动点击，实现开着界面后台挂机。
@@ -41,15 +41,15 @@
 
 | 依赖 | 版本 |
 |---|---|
-| Minecraft | 26.2 |
+| Minecraft | 26.3 |
 | Fabric Loader | ≥ 0.19.0 |
-| [Tweakeroo](https://github.com/sakura-ryoko/tweakeroo) | ≥ 0.29.0（26.2 分支） |
-| [MaLiLib](https://github.com/sakura-ryoko/malilib) | ≥ 0.29.0 |
+| [Tweakeroo](https://github.com/sakura-ryoko/tweakeroo) | ≥ 0.30.0（26.3 分支） |
+| [MaLiLib](https://github.com/sakura-ryoko/malilib) | ≥ 0.30.0 |
 
 ## 安装 / Installation
 
 1. 安装 Fabric Loader 与对应版本的 Tweakeroo + MaLiLib；
-2. 把 `Tweakeroo-GUI-AFK-Fix-1.1.0.jar` 放进 `.minecraft/mods/`；
+2. 把 `Tweakeroo-GUI-AFK-Fix-1.2.0.jar` 放进 `.minecraft/mods/`；
 3. 启动游戏，在 Tweakeroo 里打开你要的 Periodic Attack / Use 开关。打开 Esc / 背包等界面后会自动继续点击。
 
 ## 在 Tweakeroo 界面里开关本功能
@@ -101,14 +101,14 @@
 需要 **JDK 25**。仓库自带 Gradle Wrapper：
 
 ```bash
-# 由于许可证原因，Minecraft 26.2 客户端 jar 不在仓库中：
-# 请把未混淆的 26.2 client.jar 放到 libs/minecraft-client.jar
+# 由于许可证原因，Minecraft 26.3 客户端 jar 不在仓库中：
+# 请把未混淆的 26.3 client.jar 放到 libs/minecraft-client.jar
 ./gradlew build
 ```
 
-产物位于 `build/libs/Tweakeroo-GUI-AFK-Fix-1.1.0.jar`。
+产物位于 `build/libs/Tweakeroo-GUI-AFK-Fix-1.2.0.jar`。
 
-> CI 会自动从 Mojang 官方版本清单下载 26.2 客户端 jar 再构建，见
+> CI 会自动从 Mojang 官方版本清单下载 26.3 客户端 jar 再构建，见
 > [`.github/workflows/build.yml`](.github/workflows/build.yml)。
 
 

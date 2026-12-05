@@ -2,6 +2,12 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.2.0] - 2026-12-05
+
+### Changed
+
+- 升级到 Minecraft 26.3，适配 Tweakeroo 0.30.x / MaLiLib 0.30.x。
+
 ## [1.1.0] - 2026-12-01
 
 ### Added

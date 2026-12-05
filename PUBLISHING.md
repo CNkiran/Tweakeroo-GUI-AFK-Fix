@@ -32,7 +32,7 @@ git push origin v1.0.0
 
 打开仓库的 **Actions** 页面：
 
-- `Build` 工作流应自动运行：安装 JDK 25 → 下载 Minecraft 26.2 客户端 jar → `./gradlew build` → 上传产物
+- `Build` 工作流应自动运行：安装 JDK 25 → 下载 Minecraft 26.3 客户端 jar → `./gradlew build` → 上传产物
 - 推送 `v1.0.0` 后，`build` 完成后会自动创建 Release，并附带 `Tweakeroo-GUI-AFK-Fix-1.0.0.jar`
 
 ## 5. 替换 README 里的用户名（如果与 CNkiran 不同）

@@ -28,12 +28,12 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Download Minecraft 26.2 client jar
+      - name: Download Minecraft 26.3 client jar
         run: |
           set -euo pipefail
           mkdir -p libs
           MANIFEST="https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"
-          VERSION_URL=$(curl -fsSL "$MANIFEST" | jq -r '.versions[] | select(.id == "26.2") | .url')
+          VERSION_URL=$(curl -fsSL "$MANIFEST" | jq -r '.versions[] | select(.id == "26.3") | .url')
           CLIENT_URL=$(curl -fsSL "$VERSION_URL" | jq -r '.downloads.client.url')
           curl -fsSL "$CLIENT_URL" -o libs/minecraft-client.jar
           ls -lh libs/minecraft-client.jar

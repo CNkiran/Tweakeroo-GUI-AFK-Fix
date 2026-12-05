@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'io.github.cnkiran.tweakerooguiafkfix'
-version = '1.1.0'
+version = '1.2.0'
 
 base {
 	archivesName = 'Tweakeroo-GUI-AFK-Fix'
@@ -30,7 +30,7 @@ repositories {
 }
 
 dependencies {
-	// The unobfuscated Minecraft 26.2 client jar (Mojang official names).
+	// The unobfuscated Minecraft 26.3 client jar (Mojang official names).
 	compileOnly files('libs/minecraft-client.jar')
 
 	compileOnly 'net.fabricmc:fabric-loader:0.19.5'
@@ -40,9 +40,9 @@ dependencies {
 	compileOnly 'org.jspecify:jspecify:1.0.0'
 
 	// malilib config API (for the in-game toggle); Tweakeroo itself is accessed via reflection.
-	compileOnly 'fi.dy.masa.malilib:malilib-fabric-26.2:0.29.7'
+	compileOnly 'fi.dy.masa.malilib:malilib-fabric-26.3:0.30.3'
 
-	// Minecraft 26.2 runtime libraries (transitive signatures referenced by the client jar).
+	// Minecraft 26.3 runtime libraries (transitive signatures referenced by the client jar).
 	compileOnly 'com.google.guava:guava:33.6.0-jre'
 	compileOnly 'com.google.guava:failureaccess:1.0.3'
 	compileOnly 'com.ibm.icu:icu4j:78.3'
