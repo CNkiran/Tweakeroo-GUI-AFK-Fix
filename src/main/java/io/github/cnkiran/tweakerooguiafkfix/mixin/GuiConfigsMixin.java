@@ -4,7 +4,7 @@ import fi.dy.masa.malilib.gui.GuiBase;
 import fi.dy.masa.malilib.gui.GuiConfigsBase.ConfigOptionWrapper;
 import fi.dy.masa.malilib.gui.button.ButtonBase;
 import fi.dy.masa.malilib.gui.button.ButtonGeneric;
-import io.github.cnkiran.tweakerooguiafkfix.AfkFixConfigGui;
+import io.github.cnkiran.tweakerooguiafkfix.AfkFixConfigs;
 import io.github.cnkiran.tweakerooguiafkfix.TweakerooCompat;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -64,7 +64,7 @@ public class GuiConfigsMixin
             // field is no longer null, so we drop back to the normal content.
             if (TweakerooCompat.getTweakerooConfigTab() == null)
             {
-                cir.setReturnValue(AfkFixConfigGui.buildConfigList());
+                cir.setReturnValue(AfkFixConfigs.buildConfigList());
                 return;
             }
 

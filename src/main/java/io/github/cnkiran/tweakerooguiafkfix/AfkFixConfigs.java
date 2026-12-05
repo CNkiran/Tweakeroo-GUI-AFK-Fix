@@ -8,15 +8,18 @@ import fi.dy.masa.malilib.config.IConfigBase;
 import fi.dy.masa.malilib.config.IConfigHandler;
 import fi.dy.masa.malilib.config.options.ConfigBoolean;
 import fi.dy.masa.malilib.config.options.ConfigBooleanHotkeyed;
+import fi.dy.masa.malilib.gui.GuiConfigsBase.ConfigOptionWrapper;
 import fi.dy.masa.malilib.util.data.json.JsonUtils;
 import net.fabricmc.loader.api.FabricLoader;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
- * malilib-backed config. All options are also shown on the mod's own page in the
- * config GUI (see {@link AfkFixConfigGui}).
+ * malilib-backed config. All options are shown in the dedicated tab that the mixin adds
+ * to Tweakeroo's config screen (see {@code GuiConfigsMixin}).
  */
 public final class AfkFixConfigs implements IConfigHandler
 {
@@ -67,6 +70,31 @@ public final class AfkFixConfigs implements IConfigHandler
 
     private AfkFixConfigs()
     {
+    }
+
+    /**
+     * Builds the option list that is shown when the mod's own tab in Tweakeroo's
+     * config screen is selected.
+     */
+    public static List<ConfigOptionWrapper> buildConfigList()
+    {
+        List<ConfigOptionWrapper> list = new ArrayList<>();
+
+        list.add(new ConfigOptionWrapper("总开关 / Master"));
+        list.add(new ConfigOptionWrapper(ENABLED));
+
+        list.add(new ConfigOptionWrapper("周期性攻击 / 使用 / Periodic"));
+        list.add(new ConfigOptionWrapper(PERIODIC_ATTACK));
+        list.add(new ConfigOptionWrapper(PERIODIC_USE));
+
+        list.add(new ConfigOptionWrapper("持续攻击 / 使用 / Hold"));
+        list.add(new ConfigOptionWrapper(HOLD_ATTACK));
+        list.add(new ConfigOptionWrapper(HOLD_USE));
+
+        list.add(new ConfigOptionWrapper("其他 / Misc"));
+        list.add(new ConfigOptionWrapper(SKIP_TYPING_SCREENS));
+
+        return list;
     }
 
     @Override

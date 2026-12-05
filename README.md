@@ -49,7 +49,7 @@
 ## 安装 / Installation
 
 1. 安装 Fabric Loader 与对应版本的 Tweakeroo + MaLiLib；
-2. 把 `Tweakeroo-GUI-AFK-Fix-1.2.0.jar` 放进 `.minecraft/mods/`；
+2. 把 `Tweakeroo-GUI-AFK-Fix-1.2.1.jar` 放进 `.minecraft/mods/`；
 3. 启动游戏，在 Tweakeroo 里打开你要的 Periodic Attack / Use 开关。打开 Esc / 背包等界面后会自动继续点击。
 
 ## 在 Tweakeroo 界面里开关本功能
@@ -64,8 +64,6 @@
    - 持续攻击 / 持续使用
    - 打字时暂停
 4. 关闭界面即自动保存。
-
-> 该页面也注册到了 MaLiLib 的配置切换下拉框（`enableConfigSwitcher`），从下拉框选择本模组同样能进入。
 
 ## 配置 / Configuration
 
@@ -106,7 +104,7 @@
 ./gradlew build
 ```
 
-产物位于 `build/libs/Tweakeroo-GUI-AFK-Fix-1.2.0.jar`。
+产物位于 `build/libs/Tweakeroo-GUI-AFK-Fix-1.2.1.jar`。
 
 > CI 会自动从 Mojang 官方版本清单下载 26.3 客户端 jar 再构建，见
 > [`.github/workflows/build.yml`](.github/workflows/build.yml)。

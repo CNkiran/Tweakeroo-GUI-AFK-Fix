@@ -2,6 +2,12 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.2.1] - 2026-12-05
+
+### Fixed
+
+- 不再把本模组注册到 MaLiLib 的配置切换下拉框（mod 列表）中，只保留 Tweakeroo 配置界面里的「后台挂机修复」标签页，和 1.1.0 的显示方式一致。
+
 ## [1.2.0] - 2026-12-05
 
 ### Changed

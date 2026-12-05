@@ -1,7 +1,7 @@
 {
 	"schemaVersion": 1,
 	"id": "tweakeroo-gui-afk-fix",
-	"version": "1.2.0",
+	"version": "1.2.1",
 	"name": "Tweakeroo 后台挂机修复 (Tweakeroo GUI AFK Fix)",
 	"description": "让 Tweakeroo 的自动左键/右键（Periodic Attack / Use）在打开 Esc 或任意 GUI 时继续工作。\nMakes Tweakeroo's Periodic Attack / Periodic Use keep working while a screen (ESC menu, inventory, container GUI, ...) is open.",
 	"authors": [
